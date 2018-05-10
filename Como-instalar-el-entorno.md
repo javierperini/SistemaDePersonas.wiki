@@ -49,6 +49,8 @@ source bin/activate
 pip install -r requirements.txt
 
 # Aplica migraciones de base de datos
+cd sistemaDePersonasWS/sistemaDePersonasWS/
+
 ./manage.py loaddata db.json
 ./manage.py migrate
 
