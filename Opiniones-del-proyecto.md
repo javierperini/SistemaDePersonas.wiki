@@ -17,4 +17,21 @@ Metería unos filtros para las lista de usuarios así el que lo use puede buscar
 * Poder arreglar los archivos estáticos, porque Django no me los estaba tomando y pedir mucho tiempo con eso, por eso los códigos js estan el html, entiendo que eso esta mal pero no tenia otra forma ya que no tenia mas tiempo para cerrarlo.
 * También me falto hacer que se puedan subir multiples imágenes y no solo una, y verificar los formatos de las imágenes
 
+## Actualización 14/5/18
+
+### Agregar imágenes por ajax en momento de la creación
+En realidad el problema no es de dificultad sino que lleva mucho mas tiempo. La gran "dificultad" de hacerlo asincronicamente es que tenes que tener un id para identificar a quien pertenece esas imágenes, entonces si los post van por separado, necesitas a la hora de enviar las imágenes el id de la persona que estas creando, y como "la estas creando" no lo tenes.
+
+### ¿como lo harías?
+Yo creo que se debería enviar el post con los datos de la persona y una vez que termine ese proceso enviaría las imágenes por un post ajax.
+Seria algo como, enviar el post por formulario normal, tomaria la respuesta del form( me tiene que venir con el id de la persona creada) con una función de jquery que se llama `.done(function ...` y en esta función le pondría el código para enviar las imágenes.
+
+La funcion seria algo maso menos asi
+`$(form).submit().done(function(data) {  postAjaxDeImagenes(data.id) })`
+
+El proceso
+> creo la persona -> envió el id de la persona creada -> Con el id de la persona envió las imágenes por ajax
+
+Con esto hago que en la creación se puedan enviar las imágenes y lo hago de manera asincronica.
+
 
